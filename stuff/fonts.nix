@@ -53,7 +53,7 @@
       aporetic
 
       noto-fonts
-      noto-fonts-color-emoji
+      twitter-color-emoji
       corefonts
       vista-fonts
     ];
