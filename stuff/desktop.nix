@@ -17,6 +17,10 @@
   environment.sessionVariables.XDG_DATA_DIRS = [
     "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
   ];
+
+	environment.etc."polkit-1/actions/org.keepassxc.KeePassXC.policy".source =
+  "${pkgs.keepassxc}/share/polkit-1/actions/org.keepassxc.KeePassXC.policy";
+
   environment.systemPackages = with pkgs; [
 
     # polkit_gnome
@@ -73,7 +77,7 @@
       enable = true;
       withUWSM = true;
       xwayland.enable = true;
-      portalPackage = pkgs.xdg-desktop-portal-hyprland;
+      # portalPackage = pkgs.xdg-desktop-portal-hyprland;
     };
     appimage = {
       enable = true;

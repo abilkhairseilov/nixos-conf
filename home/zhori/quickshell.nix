@@ -13,7 +13,7 @@
     kde-material-you-colors
     # matugen
     # kdePackages.kdialog
-    # kdePackages.konsole
+    kdePackages.konsole
     # hyprpicker
     # mpvpaper
     # ffmpeg
@@ -24,10 +24,10 @@
     # grim # screenshots (ScreenshotAction.qml, Recorder.qml)
     # slurp # region selection (ScreenshotAction.qml)
     # swappy # screenshot editor (TempScreenshotProcess.qml)
-    # wf-recorder # screen recording (Recorder.qml, record.sh)
+    wf-recorder # screen recording (Recorder.qml, record.sh)
     # cliphist # clipboard history (Cliphist.qml, autostart.lua)
     # playerctl # media keys (binds.lua, MprisController.qml)
-    # tesseract # OCR (ScreenshotAction.qml)
+    tesseract # OCR (ScreenshotAction.qml)
     # brightnessctl # brightness keys (binds.lua, Brightness.qml)
     # ddcutil # monitor brightness fallback (Brightness.qml)
     # nwg-displays # monitor management

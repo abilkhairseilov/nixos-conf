@@ -11,7 +11,7 @@
         "Noto Sans"
       ];
 
-      serif = [ "Noto Serif" ];
+      # serif = [ "Noto Serif" ];
 
       monospace = [
         "JetBrainsMono Nerd Font"
@@ -53,7 +53,7 @@
       aporetic
 
       noto-fonts
-      twitter-color-emoji
+      # twitter-color-emoji
       corefonts
       vista-fonts
     ];

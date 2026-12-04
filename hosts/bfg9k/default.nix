@@ -19,6 +19,7 @@
     ../../stuff/locale.nix
     ../../stuff/desktop.nix
     ../../stuff/development.nix
+    ../../stuff/printing.nix
   ];
 
   networking.hostName = "bfg9k";

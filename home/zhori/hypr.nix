@@ -64,17 +64,17 @@
     kitty # kitty (Used in fuzzel, Hyprland, kdeglobals and Quickshell config; kitty config is also included as dots)
     matugen # matugen-bin (Used in Quickshell)
 
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.symbols-only
-    material-symbols
-    rubik
-    twemoji-color-font
-    (google-fonts.override {fonts = ["ReadexPro" "SpaceGrotesk"];})
-    noto-fonts
-    dejavu_fonts
-    hack-font
-    liberation_ttf
-    freefont_ttf
+    # nerd-fonts.jetbrains-mono
+    # nerd-fonts.symbols-only
+    # material-symbols
+    # rubik
+    # # twemoji-color-font
+    # (google-fonts.override {fonts = ["ReadexPro" "SpaceGrotesk"];})
+    # noto-fonts
+    # dejavu_fonts
+    # hack-font
+    # liberation_ttf
+    # freefont_ttf
 
     ### illogical-impulse-hyprland
     #hyprland

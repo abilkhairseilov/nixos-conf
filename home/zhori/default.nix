@@ -18,8 +18,9 @@
     # ./games.nix
     ./hypr.nix
     ./quickshell.nix
-    # ./chatgpt.nix
+    ./chatgpt.nix
     # ./emacs.nix
+    ./librewolf.nix
   ];
 
   home.packages = with pkgs; [
@@ -52,7 +53,7 @@
     # codex
     # opencode
 
-    # kdePackages.okular
+    kdePackages.okular
     # darktable
     # cheese
 
@@ -72,7 +73,13 @@
 
       defaultApplications = {
         #pdfs
-        "application/pdf" = [ "sioyek.desktop" ];
+        "application/pdf" = [ "org.kde.okular.desktop" ];
+
+        "text/html" = "librewolf.desktop";
+        "x-scheme-handler/http" = "librewolf.desktop";
+        "x-scheme-handler/https" = "librewolf.desktop";
+        "x-scheme-handler/about" = "librewolf.desktop";
+        "x-scheme-handler/unknown" = "librewolf.desktop";
 
         # images
         "image/png" = [ "org.nomacs.ImageLounge.desktop" ];

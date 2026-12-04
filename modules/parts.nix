@@ -9,9 +9,9 @@
     };
 
     modules = [
-      ../hosts/bfg9k
+      ../hosts/bfg9k/default.nix
 
-      # self.homeManagerModules.shell
+      # self.
 
       inputs.home-manager.nixosModules.home-manager
 
@@ -34,17 +34,17 @@
     pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
 
     modules = [
-      # inputs.codex-desktop-linux.homeManagerModules.default
+      inputs.codex-desktop-linux.homeManagerModules.default
 
-      # {
-      #   programs.codexDesktopLinux = {
-      #     enable = true;
-      #     linuxFeatures = [
-      #       "read-aloud"
-      #       "ui-tweaks"
-      #     ];
-      #   };
-      # }
+      {
+        programs.codexDesktopLinux = {
+          enable = true;
+          linuxFeatures = [
+            "read-aloud"
+            "ui-tweaks"
+          ];
+        };
+      }
 
       # {
       #   programs.illogical-impulse.enable = true;
