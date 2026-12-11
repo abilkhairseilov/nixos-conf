@@ -1,5 +1,20 @@
 _: {
-  flake.homeManagerModules.shell =
+  flake.modules.nixos.fish =
+    { pkgs, ... }:
+    {
+      programs.fish.enable = true;
+      environment.systemPackages = with pkgs; [
+        fishPlugins.done
+        fishPlugins.fzf-fish
+        fishPlugins.forgit
+        fishPlugins.hydro
+        fzf
+        fishPlugins.grc
+        grc
+      ];
+    };
+
+  flake.modules.homeManager.fish =
     { pkgs, ... }:
 
     {
@@ -43,5 +58,6 @@ _: {
         git = true;
         icons = "auto";
       };
+
     };
 }
