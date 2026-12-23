@@ -10,7 +10,8 @@ _: {
       ];
       xdg.mimeApps = {
         enable = true;
-        defaultApplications."application/pdf" = [ "org.kde.okular.desktop" ];
+        # defaultApplications."application/pdf" = [ "org.kde.okular.desktop" ];
+        defaultApplications."application/pdf" = [ "sioyek.desktop" ];
         associations.added."application/pdf" = [ "sioyek.desktop" ];
       };
     };

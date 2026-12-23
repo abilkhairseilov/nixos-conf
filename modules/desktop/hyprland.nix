@@ -41,6 +41,7 @@ _: {
         tesseract
         hyprpicker
         xdg-user-dirs
+        nwg-displays
         fuzzel
         kanshi
         hyprshot

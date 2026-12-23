@@ -1,11 +1,12 @@
 _: {
   flake.modules.homeManager.browser =
-    { pkgs, ... }:
+    { pkgs, inputs, ... }:
     {
       programs.librewolf.enable = true;
       home.packages = [
-        pkgs.firefox
+        # pkgs.firefox
         pkgs.mpv-handler
+        inputs.helium.packages.${pkgs.system}.default
       ];
       xdg.mimeApps = {
         enable = true;

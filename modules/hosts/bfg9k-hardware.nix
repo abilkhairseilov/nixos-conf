@@ -105,20 +105,9 @@ _: {
         algorithm = "lz4";
       };
 
-      powerManagement = {
-        enable = true;
-        powertop.enable = true;
-      };
       services = {
-        tlp = {
-          enable = true;
-          settings = {
-            CPU_SCALING_GOVERNOR_ON_AC = "performance";
-            CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-            CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-            CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
-          };
-        };
+				# power management moved to modules/system/laptop-power.nix
+				# import through bfg9k.nix
 
         earlyoom = {
           enable = true;
