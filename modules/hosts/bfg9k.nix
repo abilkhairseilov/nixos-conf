@@ -32,6 +32,7 @@ let
     "fish"
     "terminals"
     "tmux"
+		"laptop-power"
   ];
 
   aspects = config.flake.modules;
