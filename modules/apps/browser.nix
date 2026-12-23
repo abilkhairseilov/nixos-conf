@@ -11,13 +11,17 @@
       ];
       xdg.mimeApps = {
         enable = true;
-        defaultApplications = {
-          "text/html" = "librewolf.desktop";
-          "x-scheme-handler/http" = "librewolf.desktop";
-          "x-scheme-handler/https" = "librewolf.desktop";
-          "x-scheme-handler/about" = "librewolf.desktop";
-          "x-scheme-handler/unknown" = "librewolf.desktop";
-        };
+        defaultApplications =
+          let
+            browser = "helium";
+          in
+          {
+            "text/html" = "${browser}.desktop";
+            "x-scheme-handler/http" = "${browser}.desktop";
+            "x-scheme-handler/https" = "${browser}.desktop";
+            "x-scheme-handler/about" = "${browser}.desktop";
+            "x-scheme-handler/unknown" = "${browser}.desktop";
+          };
       };
     };
 }

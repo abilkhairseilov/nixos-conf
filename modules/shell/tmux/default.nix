@@ -21,6 +21,7 @@ _: {
                 set -ga terminal-overrides ",xterm-256color:Tc"
 
           			set -g extended-keys on
+          			set -g extended-keys-format csi-u
 
                 # Renumber windows automatically when one is closed
                 set -g renumber-windows on
