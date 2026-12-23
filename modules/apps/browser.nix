@@ -1,7 +1,8 @@
-_: {
+{ inputs, ... }: {
   flake.modules.homeManager.browser =
-    { pkgs, inputs, ... }:
+    { pkgs, ... }:
     {
+      # imports = [ inputs.helium.homeManagerModules.default ];
       programs.librewolf.enable = true;
       home.packages = [
         # pkgs.firefox
