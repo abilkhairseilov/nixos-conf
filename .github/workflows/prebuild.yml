@@ -1,0 +1,42 @@
+name: Prebuild bfg9k
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prebuild:
+    if: github.ref == 'refs/heads/master' && vars.CACHIX_CACHE_NAME != ''
+    runs-on: ubuntu-24.04
+    env:
+      CACHE_NAME: ${{ vars.CACHIX_CACHE_NAME }}
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+
+      # The current system closure alone is about 20 GiB uncompressed.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          df -h /
+
+      - uses: cachix/install-nix-action@2126ae7fc54c9df00dd18f7f18754393182c73cd # v31.9.1
+
+      - uses: cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1 # v16
+        with:
+          name: ${{ vars.CACHIX_CACHE_NAME }}
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: true
+
+      - name: Build the system and integrated Home Manager
+        run: nix build --print-build-logs --no-update-lock-file .#nixosConfigurations.bfg9k.config.system.build.toplevel
+
+      - name: Publish the system closure
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        run: cachix push "$CACHE_NAME" ./result

@@ -9,6 +9,9 @@ _: {
             "flakes"
           ];
           auto-optimise-store = true;
+          # Keep fallback builds from swamping the laptop's 8 GiB of RAM.
+          max-jobs = 1;
+          cores = 2;
         };
         gc = {
           automatic = true;
