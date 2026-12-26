@@ -28,10 +28,10 @@ order = [ "default" ]
     auto_hide = false
     auto_hide_delay_ms = 0
     auto_hide_reserve_space = false
-    background_opacity = 0.3499999940395355
+    background_opacity = 0.9999999776482582
     border = "outline_variant"
     border_width = 0.0
-    capsule = true
+    capsule = false
     capsule_border_width = 1.0
     capsule_fill = "surface_container"
     capsule_opacity = 0.0
@@ -60,7 +60,7 @@ order = [ "default" ]
     radius_top_left = 0
     radius_top_right = 0
     reserve_space = true
-    scale = 1.25
+    scale = 1.250000011175871
     shadow = true
     show_on_workspace_switch = true
     show_tooltip = true
@@ -108,7 +108,12 @@ dedupe_ignore_patterns = []
 enabled = true
 event_date_format = "%A %e %B"
 event_time_format = "%H:%M"
-refresh_minutes = 60
+refresh_minutes = 30
+
+    [calendar.account.personal_google]
+    color = "primary"
+    name = "Personal Calendar"
+    type = "google"
 
     [calendar.reminders]
     all_day_digest_time = "09:00"
@@ -136,16 +141,16 @@ width = 650
     show_visualizer = true
 
     [[control_center.shortcuts]]
-    type = "noctalia/screen_recorder:toggle"
-
-    [[control_center.shortcuts]]
     type = "caffeine"
 
     [[control_center.shortcuts]]
     type = "power_profile"
 
     [[control_center.shortcuts]]
-    type = "8bury/lid-guard:lid-guard-toggle"
+    type = "clipboard"
+
+    [[control_center.shortcuts]]
+    type = "ishan0121/wallpaper-deck:toggle"
 
 [desktop_widgets]
 enabled = true
@@ -445,61 +450,48 @@ scale = 0.8999999761581421
     volume_output = true
     wifi = true
 
-[plugin_settings."8bury/mini-docker"]
-manager_position = "auto"
+[plugin_settings."ishan0121/wallpaper-deck"]
+wallhaven_api_key = "BvUKn8fgrwU7rMbs1AJ581zcO9noF1LX"
 
-[plugin_settings."alexander/game-launcher"]
-browser_position = "auto"
-heroic_enabled = false
-lutris_enabled = false
-steampoacher_enabled = true
-
-[plugin_settings."blackbartblues/audio-switcher"]
-audio-switcher_placement = "floating"
-audio-switcher_position = "auto"
-
-[plugin_settings."neyfua/obs-integration"]
-checkout_dir = "~/Projects/OBS"
-panel_position = "top_center"
-
-[plugin_settings."nightwatch75/todo"]
-panel_placement = "floating"
-
-[plugin_settings."noctalia/notes"]
-panel_position = "top_right"
-
-[plugin_settings."noctalia/screen_recorder"]
-restore_portal = true
+[plugin_settings."noctalia/wallhaven"]
+api_key = "BvUKn8fgrwU7rMbs1AJ581zcO9noF1LX"
+download_dir = "/home/zhori/Pictures/Wallpapers"
 
 [plugins]
 auto_update = "all"
 enabled = [
     "noctalia/screen_recorder",
-    "nightwatch75/todo",
-    "noctalia/wallhaven",
-    "8bury/mini-docker",
     "yuuto/calculator",
-    "8bury/lid-guard",
-    "cleboost/hotspot",
     "noctalia/notes",
     "nightwatch75/dns-switcher",
     "davemhammer/tailscale",
-    "cleboost/anilist",
-    "blackbartblues/audio-switcher",
     "alexander/game-launcher",
-    "neyfua/obs-integration",
-    "noctalia/timer"
+    "noctalia/timer",
+    "lowcache/dropkitty",
+    "ishan0121/wallpaper-deck"
 ]
 
     [[plugins.source]]
-    enabled = true
+    enabled = false
     kind = "git"
+    location = ""
     name = "official"
 
     [[plugins.source]]
-    enabled = true
+    enabled = false
     kind = "git"
+    location = ""
     name = "community"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "Official-noctalia-repo"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "Community-plugins"
 
 [shell]
 app_icon_source = "desktop"
@@ -533,7 +525,7 @@ readline_shortcuts = false
 screen_time_colorize_icons = false
 screen_time_enabled = true
 settings_expand_all_groups = false
-settings_show_advanced = true
+settings_show_advanced = false
 settings_window_translucent = true
 setup_wizard_enabled = true
 shared_gl_context = true
@@ -801,6 +793,18 @@ transition_on_startup = false
     order = "random"
     pause_on_fullscreen = false
     recursive = false
+
+    [wallpaper.default]
+    path = "/home/zhori/Pictures/Wallpapers/wallhaven-1p55dw.png"
+
+    [wallpaper.last]
+    path = "/home/zhori/Pictures/Wallpapers/wallhaven-1p55dw.png"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/zhori/Pictures/Wallpapers/wallhaven-1p55dw.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/zhori/Pictures/Wallpapers/wallhaven-1p55dw.png"
 
 [weather]
 effects = true
